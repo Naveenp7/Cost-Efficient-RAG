@@ -1,0 +1,171 @@
+{
+  "mean_faithfulness": 8.25,
+  "mean_relevance": 8.4,
+  "exact_match": 0.15,
+  "f1": 0.6612,
+  "grounded_rate": 1.0,
+  "per_question": [
+    {
+      "id": "q01",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.7619,
+      "grounded": true
+    },
+    {
+      "id": "q02",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.5294,
+      "grounded": true
+    },
+    {
+      "id": "q03",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.2637,
+      "grounded": true
+    },
+    {
+      "id": "q04",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.7048,
+      "grounded": true
+    },
+    {
+      "id": "q05",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.5208,
+      "grounded": true
+    },
+    {
+      "id": "q06",
+      "faithfulness": 10,
+      "relevance": 9,
+      "em": 0,
+      "f1": 0.7536,
+      "grounded": true
+    },
+    {
+      "id": "q07",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.5625,
+      "grounded": true
+    },
+    {
+      "id": "q08",
+      "faithfulness": 10,
+      "relevance": 9,
+      "em": 0,
+      "f1": 0.6299,
+      "grounded": true
+    },
+    {
+      "id": "q09",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.5227,
+      "grounded": true
+    },
+    {
+      "id": "q10",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.5967,
+      "grounded": true
+    },
+    {
+      "id": "q11",
+      "faithfulness": 5,
+      "relevance": 10,
+      "em": 0,
+      "f1": 0.8571,
+      "grounded": true
+    },
+    {
+      "id": "q12",
+      "faithfulness": 5,
+      "relevance": 5,
+      "em": 0,
+      "f1": 0.4965,
+      "grounded": true
+    },
+    {
+      "id": "q13",
+      "faithfulness": 5,
+      "relevance": 5,
+      "em": 0,
+      "f1": 0.8367,
+      "grounded": true
+    },
+    {
+      "id": "q14",
+      "faithfulness": 5,
+      "relevance": 5,
+      "em": 0,
+      "f1": 0.1579,
+      "grounded": true
+    },
+    {
+      "id": "q15",
+      "faithfulness": 5,
+      "relevance": 5,
+      "em": 0,
+      "f1": 0.2892,
+      "grounded": true
+    },
+    {
+      "id": "q16",
+      "faithfulness": 5,
+      "relevance": 5,
+      "em": 0,
+      "f1": 0.8911,
+      "grounded": true
+    },
+    {
+      "id": "q17",
+      "faithfulness": 5,
+      "relevance": 5,
+      "em": 0,
+      "f1": 0.8493,
+      "grounded": true
+    },
+    {
+      "id": "q18",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 1,
+      "f1": 1.0,
+      "grounded": false
+    },
+    {
+      "id": "q19",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 1,
+      "f1": 1.0,
+      "grounded": false
+    },
+    {
+      "id": "q20",
+      "faithfulness": 10,
+      "relevance": 10,
+      "em": 1,
+      "f1": 1.0,
+      "grounded": false
+    }
+  ],
+  "latency_p50_ms": 3901.32,
+  "latency_p95_ms": 4844.33
+}

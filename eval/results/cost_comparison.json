@@ -1,0 +1,31 @@
+{
+  "description": "Monthly cost comparison for vector database hosting at different scales",
+  "assumptions": [
+    "ChromaDB self-hosted on DigitalOcean: $6/mo (1GB RAM) for 100K vectors, $12/mo (2GB) for 1M, $24/mo (4GB) for 10M",
+    "Pinecone pricing from public pricing page as of June 2025",
+    "Trade-offs accepted for self-hosted: no managed backups, no SLA, operational overhead, single-node"
+  ],
+  "comparison": [
+    {
+      "scale": "100K vectors",
+      "chromadb_self_hosted": "~$0/mo (local)",
+      "pinecone_managed": "~$70/mo (s1.x1)",
+      "qdrant_cloud": "~$25/mo (starter)",
+      "weaviate_cloud": "~$25/mo (sandbox)"
+    },
+    {
+      "scale": "1M vectors",
+      "chromadb_self_hosted": "~$5-10/mo (VPS)",
+      "pinecone_managed": "~$700/mo (s1.x5)",
+      "qdrant_cloud": "~$65/mo (standard)",
+      "weaviate_cloud": "~$65/mo (standard)"
+    },
+    {
+      "scale": "10M vectors",
+      "chromadb_self_hosted": "~$20-40/mo (VPS)",
+      "pinecone_managed": "~$2100/mo+",
+      "qdrant_cloud": "~$200/mo+",
+      "weaviate_cloud": "~$200/mo+"
+    }
+  ]
+}

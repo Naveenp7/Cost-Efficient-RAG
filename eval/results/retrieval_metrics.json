@@ -1,0 +1,148 @@
+{
+  "hit_rate": 1.0,
+  "mrr": 1.0,
+  "ndcg_at_5": 0.9779,
+  "context_precision": 0.87,
+  "per_question": [
+    {
+      "id": "q01",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q02",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q03",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q04",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 0.8
+    },
+    {
+      "id": "q05",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q06",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8529,
+      "precision": 0.6
+    },
+    {
+      "id": "q07",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 0.6
+    },
+    {
+      "id": "q08",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 0.8
+    },
+    {
+      "id": "q09",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q10",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q11",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 0.6
+    },
+    {
+      "id": "q12",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.9047,
+      "precision": 0.8
+    },
+    {
+      "id": "q13",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q14",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.9469,
+      "precision": 0.6
+    },
+    {
+      "id": "q15",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q16",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 0.8529,
+      "precision": 0.6
+    },
+    {
+      "id": "q17",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q18",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q19",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "q20",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "precision": 1.0
+    }
+  ]
+}
