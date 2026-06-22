@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q01",
+    "question": "What is Retrieval-Augmented Generation (RAG) and when was it introduced?",
+    "ground_truth_answer": "Retrieval-Augmented Generation (RAG) is a hybrid AI architecture that combines information retrieval with large language model generation to produce accurate, grounded, and up-to-date responses. It was introduced by Lewis et al. in 2020.",
+    "relevant_chunk_sources": ["rag_overview.pdf"],
+    "relevant_chunk_indices": [0]
+  },
+  {
+    "id": "q02",
+    "question": "What are the two main phases of a RAG pipeline?",
+    "ground_truth_answer": "A typical RAG pipeline consists of two main phases: the indexing phase (offline) and the query phase (online). During indexing, documents are loaded, chunked, embedded, and stored. During the query phase, the user's question is embedded, similar chunks are retrieved, and an LLM generates a response.",
+    "relevant_chunk_sources": ["rag_overview.pdf"],
+    "relevant_chunk_indices": [1, 2]
+  },
+  {
+    "id": "q03",
+    "question": "What is the recommended chunk size and overlap for document chunking in RAG?",
+    "ground_truth_answer": "A typical configuration uses a chunk size of 500 characters with a 50-character overlap. The overlap ensures that sentences or ideas that span chunk boundaries are captured in at least one chunk.",
+    "relevant_chunk_sources": ["rag_overview.pdf"],
+    "relevant_chunk_indices": [3]
+  },
+  {
+    "id": "q04",
+    "question": "What is the difference between dense retrieval and sparse retrieval?",
+    "ground_truth_answer": "Dense retrieval uses vector embeddings and similarity search to find relevant documents based on semantic similarity. Sparse retrieval uses traditional keyword-based methods like BM25 to find documents containing query terms. Dense retrieval captures semantic relationships while sparse retrieval is effective for specific terminology matching.",
+    "relevant_chunk_sources": ["rag_overview.pdf"],
+    "relevant_chunk_indices": [4, 5]
+  },
+  {
+    "id": "q05",
+    "question": "What are the advantages of RAG over fine-tuning for knowledge-intensive tasks?",
+    "ground_truth_answer": "RAG's key advantage is that updating the knowledge base is trivial - simply add, remove, or modify documents and re-index them. RAG does not require model training and works with any off-the-shelf LLM. Fine-tuning requires retraining the model which is expensive, time-consuming, and risks catastrophic forgetting.",
+    "relevant_chunk_sources": ["rag_overview.pdf"],
+    "relevant_chunk_indices": [6, 7]
+  },
+  {
+    "id": "q06",
+    "question": "What is HNSW and how does it work for vector search?",
+    "ground_truth_answer": "HNSW (Hierarchical Navigable Small World) is the most widely used approximate nearest neighbor algorithm. It builds a multi-layer graph structure where each node represents a vector and edges connect nearby vectors. Queries navigate this graph by greedily moving toward the query vector through the layers. HNSW offers excellent query performance with high recall typically above 95%.",
+    "relevant_chunk_sources": ["vector_databases.html"],
+    "relevant_chunk_indices": [3, 4]
+  },
+  {
+    "id": "q07",
+    "question": "What is ChromaDB and what are its main advantages?",
+    "ground_truth_answer": "ChromaDB is an open-source, embedded vector database designed for simplicity. It runs in-process without a separate server, supports persistent storage to disk, and integrates with LangChain and other AI frameworks. Its main advantage is zero infrastructure cost at small scale. The trade-off is that it is single-node and does not support distributed deployments.",
+    "relevant_chunk_sources": ["vector_databases.html"],
+    "relevant_chunk_indices": [5, 6]
+  },
+  {
+    "id": "q08",
+    "question": "How does Pinecone pricing compare to self-hosted ChromaDB?",
+    "ground_truth_answer": "Pinecone operates on a pod-based pricing model where costs scale with the number of pods, starting at about $70 per month for a basic s1.x1 pod and scaling to $2100 per month or more for production workloads. ChromaDB self-hosted has zero infrastructure cost at small scale as it runs entirely on the application server.",
+    "relevant_chunk_sources": ["vector_databases.html"],
+    "relevant_chunk_indices": [6]
+  },
+  {
+    "id": "q09",
+    "question": "What is the transformer architecture and why was it important?",
+    "ground_truth_answer": "The transformer architecture was introduced in the 2017 paper 'Attention Is All You Need' by Vaswani et al. It is the foundation of all modern LLMs. Before transformers, RNNs and LSTMs were dominant but suffered from difficulties in capturing long-range dependencies and could not be efficiently parallelized. The transformer consists of an encoder and decoder with multi-head self-attention and feed-forward networks.",
+    "relevant_chunk_sources": ["llm_basics.md"],
+    "relevant_chunk_indices": [1]
+  },
+  {
+    "id": "q10",
+    "question": "How does the self-attention mechanism work in transformers?",
+    "ground_truth_answer": "Self-attention allows each position in a sequence to attend to every other position. For each input token, three vectors are computed - Query (Q), Key (K), and Value (V) - by multiplying the input embedding with learned weight matrices. Attention scores are computed as the dot product of queries and keys, scaled by the square root of key dimensionality, passed through softmax, and used to compute weighted sums of value vectors.",
+    "relevant_chunk_sources": ["llm_basics.md"],
+    "relevant_chunk_indices": [2]
+  },
+  {
+    "id": "q11",
+    "question": "What is Byte Pair Encoding (BPE) tokenization?",
+    "ground_truth_answer": "Byte Pair Encoding (BPE) is the most common tokenization method for LLMs. It starts with individual characters and iteratively merges the most frequent adjacent pairs until a desired vocabulary size is reached. This allows the tokenizer to represent common words as single tokens while breaking rare or unknown words into smaller subword units.",
+    "relevant_chunk_sources": ["llm_basics.md"],
+    "relevant_chunk_indices": [3]
+  },
+  {
+    "id": "q12",
+    "question": "What is the difference between pre-training and fine-tuning in LLMs?",
+    "ground_truth_answer": "Pre-training is the computationally expensive first stage where the model learns general language understanding from a massive text corpus using next-token prediction. Fine-tuning adapts a pre-trained model to specific tasks using a smaller, curated dataset. Supervised fine-tuning trains on input-output pairs, while RLHF aligns the model with human preferences.",
+    "relevant_chunk_sources": ["llm_basics.md"],
+    "relevant_chunk_indices": [4]
+  },
+  {
+    "id": "q13",
+    "question": "What is chain-of-thought prompting and why is it useful?",
+    "ground_truth_answer": "Chain-of-thought (CoT) prompting instructs the model to think step by step before providing a final answer. This technique has been shown to dramatically improve performance on reasoning and mathematical tasks by encouraging the model to break complex problems into intermediate steps.",
+    "relevant_chunk_sources": ["llm_basics.md"],
+    "relevant_chunk_indices": [5]
+  },
+  {
+    "id": "q14",
+    "question": "What embedding dimensionality does the all-MiniLM-L6-v2 model produce?",
+    "ground_truth_answer": "The sentence-transformers/all-MiniLM-L6-v2 model produces 384-dimensional vectors. It is preferred for cost-sensitive applications because it runs locally without API costs.",
+    "relevant_chunk_sources": ["vector_databases.html"],
+    "relevant_chunk_indices": [1]
+  },
+  {
+    "id": "q15",
+    "question": "What retrieval metrics are used to evaluate RAG systems?",
+    "ground_truth_answer": "Retrieval metrics include Hit Rate (Recall@k) which measures if at least one relevant document appears in top-k results, Mean Reciprocal Rank (MRR) which measures the average reciprocal of the rank of the first relevant document, Normalized Discounted Cumulative Gain (nDCG) which accounts for positions of all relevant documents, and Context Precision which measures the fraction of retrieved documents that are relevant.",
+    "relevant_chunk_sources": ["rag_overview.pdf"],
+    "relevant_chunk_indices": [8, 9]
+  },
+  {
+    "id": "q16",
+    "question": "What is LoRA and how does it work?",
+    "ground_truth_answer": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning method that reduces the cost of fine-tuning by only updating a small number of additional parameters while keeping the original model weights frozen. LoRA typically adds less than 1% additional parameters and can be trained on a single GPU.",
+    "relevant_chunk_sources": ["llm_basics.md"],
+    "relevant_chunk_indices": [4]
+  },
+  {
+    "id": "q17",
+    "question": "What are the key considerations for choosing a vector database?",
+    "ground_truth_answer": "Key considerations include the expected dataset size (number of vectors and dimensionality), query throughput requirements, latency requirements, the need for metadata filtering, budget constraints, and the team's ability to manage infrastructure.",
+    "relevant_chunk_sources": ["vector_databases.html"],
+    "relevant_chunk_indices": [7, 8]
+  },
+  {
+    "id": "q18",
+    "question": "What is the capital city of Jupiter?",
+    "ground_truth_answer": "I don't have enough information to answer this question based on the provided documents.",
+    "relevant_chunk_sources": [],
+    "relevant_chunk_indices": []
+  },
+  {
+    "id": "q19",
+    "question": "Who won the FIFA World Cup in 2022?",
+    "ground_truth_answer": "I don't have enough information to answer this question based on the provided documents.",
+    "relevant_chunk_sources": [],
+    "relevant_chunk_indices": []
+  },
+  {
+    "id": "q20",
+    "question": "What is the recipe for making chocolate cake?",
+    "ground_truth_answer": "I don't have enough information to answer this question based on the provided documents.",
+    "relevant_chunk_sources": [],
+    "relevant_chunk_indices": []
+  }
+]
