@@ -128,6 +128,7 @@ def query(
         "prompt_tokens": llm_result["prompt_tokens"],
         "completion_tokens": llm_result["completion_tokens"],
         "total_tokens": llm_result["total_tokens"],
+        "error": llm_result["error"],
     }
 
     # ----- 5. Log the query details -----

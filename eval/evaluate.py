@@ -146,6 +146,35 @@ def _context_precision(retrieved_chunks: List[dict], relevant_sources: List[str]
 
 
 # =====================================================================
+# Retry helper with exponential backoff
+# =====================================================================
+def _call_with_retry(func, *args, max_retries: int = 5, initial_delay: float = 2.0, **kwargs):
+    """
+    Call a function with exponential backoff retry.
+    Retries on exceptions. If the output is a dict with an 'error' key that is not None,
+    raises a RuntimeError so it can be retried.
+    """
+    delay = initial_delay
+    for attempt in range(max_retries):
+        try:
+            result = func(*args, **kwargs)
+            # If the result is a dict with a non-None 'error' key, treat it as an error
+            if isinstance(result, dict) and result.get("error") is not None:
+                raise RuntimeError(result["error"])
+            return result
+        except Exception as e:
+            if attempt == max_retries - 1:
+                logger.error("Function call failed after %d attempts: %s", max_retries, str(e))
+                raise e
+            logger.warning(
+                "Attempt %d failed. Retrying in %.1f seconds... Error: %s",
+                attempt + 1, delay, str(e)
+            )
+            time.sleep(delay)
+            delay *= 2.0
+
+
+# =====================================================================
 # Answer Metrics (LLM-as-judge via Groq)
 # =====================================================================
 def _llm_judge_faithfulness(context: str, answer: str) -> Dict[str, Any]:
@@ -180,13 +209,17 @@ def _call_groq_judge(prompt: str) -> Dict[str, Any]:
     """
     Send a judge prompt to the running server's /query endpoint
     using a direct Groq call instead — we import the LLM module.
+    Includes exponential backoff retry to prevent rate-limiting errors.
     """
     # We use the app's llm module directly to avoid circular RAG queries
     try:
         # Add parent dir to path so we can import app modules
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
         from app.llm import generate
-        result = generate(prompt=prompt)
+
+        # Wrap in lambda for retry backoff
+        target = lambda: generate(prompt=prompt)
+        result = _call_with_retry(target, max_retries=5, initial_delay=2.0)
         text = result["text"].strip()
 
         # Try to parse JSON from the response
@@ -247,15 +280,19 @@ def run_evaluation(questions_path: str, output_dir: str) -> None:
 
     for q in questions:
         logger.info("Evaluating: %s", q["id"])
-        try:
+        
+        def post_query():
             resp = client.post(
                 f"{BASE_URL}/query",
                 json={"question": q["question"], "top_k": 5},
             )
             resp.raise_for_status()
-            data = resp.json()
+            return resp.json()
+
+        try:
+            data = _call_with_retry(post_query, max_retries=5, initial_delay=2.0)
         except Exception as e:
-            logger.error("Query failed for %s: %s", q["id"], str(e))
+            logger.error("Query failed for %s after all retries: %s", q["id"], str(e))
             data = {
                 "answer": "",
                 "chunks_used": [],

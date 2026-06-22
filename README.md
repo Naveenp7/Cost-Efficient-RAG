@@ -299,3 +299,23 @@ One noteworthy anomaly: q17 returned faithfulness=5, relevance=5 while grounded=
 ### What would you improve given more time?
  
 Three improvements would have the highest impact. **Hybrid search** (BM25 sparse + dense vector retrieval with reciprocal rank fusion) would significantly improve Context Precision — the current 13% noise in retrieved chunks comes from semantic-only retrieval missing keyword-specific queries. **Cross-encoder reranking** using a model like `cross-encoder/ms-marco-MiniLM-L-6-v2` would re-score the top-k results and push the most relevant chunk to rank 1 more reliably, especially for longer documents. **Semantic chunking** based on embedding similarity boundaries rather than fixed character counts would produce more coherent chunks and likely push Token F1 above 0.75 by ensuring answers aren't split across chunk boundaries. On the latency side, switching to a self-hosted LLM via Ollama would eliminate the Groq API network dependency and bring p50 end-to-end latency under 1 second.
+
+---
+
+## 11. Post-Audit Robustness Updates
+
+Following a senior AI/ML code quality review, the following engineering and architecture issues were resolved:
+
+1. **Idempotency Portability Fix:**
+   - **Issue:** Deterministic `doc_id` generation hashed absolute file paths, which broke re-ingestion deduplication if the project directory path changed or was run on a different host.
+   - **Fix:** The hashing function now uses normalized paths relative to the current working directory, with unified forward-slash `/` directory separators. Idempotency is now fully portable across developer environments.
+2. **LLM API Error Propagation:**
+   - **Issue:** Exceptions during generation (e.g. invalid API key, network timeout) were caught in `llm.py` but ignored by the main chain, causing the API server to respond with `200 OK` and a blank answer flagged as `grounded=True`.
+   - **Fix:** The API endpoint `/query` now inspects the returned error field. If generation fails, it raises an HTTP `502 Bad Gateway` exception with the underlying error details.
+3. **Evaluation Harness Rate-Limit Resilience:**
+   - **Issue:** When running the 20-question evaluation sequentially, Groq free-tier rate limits were triggered starting from question 11. The LLM judge's exception handler caught this and silently defaulted to a score of `5/10`, which was misattributed as a genuine model penalty.
+   - **Fix:** Added a robust exponential backoff retry helper (`_call_with_retry`) to both the direct LLM judge generation and client API post queries. This prevents silent fallback scores during evaluation.
+4. **Automated Unit Testing:**
+   - **Issue:** The repository lacked unit and integration tests.
+   - **Fix:** Added a `pytest` suite in `tests/test_rag.py` to cover configuration defaults, BeautifulSoup HTML plain text loading, FastAPI routing health metrics, relative path hashing portability, and Bad Gateway error propagation. Run using: `python -m pytest tests/`.
+

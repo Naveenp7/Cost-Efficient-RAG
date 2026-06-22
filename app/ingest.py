@@ -47,7 +47,10 @@ def _make_doc_id(source_path: str, chunk_index: int) -> str:
     This is used for deduplication: if a chunk with the same doc_id already
     exists in ChromaDB, we skip it during re-ingest.
     """
-    raw = f"{source_path}::{chunk_index}"
+    # Use relative path from CWD and normalize directory separators to / for cross-host portability
+    rel_path = os.path.relpath(source_path)
+    normalized_path = rel_path.replace(os.path.sep, "/")
+    raw = f"{normalized_path}::{chunk_index}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 

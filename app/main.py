@@ -14,7 +14,7 @@ import logging
 import time
 from typing import Optional
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, Query, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -142,6 +142,14 @@ async def query_endpoint(req: QueryRequest):
         top_k=req.top_k,
         filter_dict=req.filter,
     )
+    
+    if result.get("error") is not None:
+        logger.error("Query failed: %s", result["error"])
+        raise HTTPException(
+            status_code=502,
+            detail=f"LLM generation failed: {result['error']}"
+        )
+
     logger.info(
         "Query — question='%.80s', latency=%.1fms, chunks=%d, tokens=%d",
         req.question,
