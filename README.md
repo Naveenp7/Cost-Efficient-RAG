@@ -253,7 +253,7 @@ Health check with system status.
   "status": "ok",
   "vector_count": 42,
   "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
-  "llm_model": "llama3-8b-8192"
+  "llm_model": "llama-3.3-70b-versatile"
 }
 ```
 
